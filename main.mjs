@@ -141,7 +141,8 @@ function main() {
           wrap = mask * 4 + 3;
           growAt = (cap * 3) >> 2;
           tab = new Int32Array(cap * 4);
-          for (let k = 0; k < old.length; k += 4) {
+          const oldLength = old.length;
+          for (let k = 0; k < oldLength; k += 4) {
             if (old[k + 2] === 0) continue;
             const hh = old[k];
             let j = ((hh ^ (hh >>> 16)) & mask) * 4;
@@ -181,7 +182,8 @@ function main() {
   const topSlot = new Int32Array(10);
   const topCount = new Int32Array(10);
   let topN = 0;
-  for (let o = 0; o < tab.length; o += 4) {
+  const tabLength = tab.length;
+  for (let o = 0; o < tabLength; o += 4) {
     const count = tab[o + 3];
     if (count === 0) continue;
     if (topN === 10) {
